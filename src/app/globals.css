@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #030712;
+  --foreground: #f9fafb;
+  
+  --color-hospital-white: #f9fafb;
+  --color-slate-gray: #6b7280;
+  --color-deep-navy: #0b0f19;
+  --color-medical-blue: #3b82f6;
+  --color-medical-cyan: #06b6d4;
+  
+  --font-geist: var(--font-geist);
+  --font-inter: var(--font-inter);
+  --font-ibm-plex: var(--font-ibm-plex);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-hospital-white: var(--color-hospital-white);
+  --color-slate-gray: var(--color-slate-gray);
+  --color-deep-navy: var(--color-deep-navy);
+  --color-medical-blue: var(--color-medical-blue);
+  --color-medical-cyan: var(--color-medical-cyan);
+  
+  --font-geist: var(--font-geist);
+  --font-sans: var(--font-inter);
+  --font-ibm-plex: var(--font-ibm-plex);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
+
+/* Premium invisible grid background pattern */
+.bg-grid-pattern {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(31, 41, 55, 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 41, 55, 0.3) 1px, transparent 1px);
+}
+
+/* Lenis smooth scrolling support */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Loader progress keyframe */
+@keyframes loadingLine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-loadingLine {
+  animation: loadingLine 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Subtle pulse for active clinical indicators */
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.02);
+  }
+}
+
+.animate-glowPulse {
+  animation: glowPulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
