@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import Lenis from "lenis";
 import { Activity, ShieldCheck, HelpCircle } from "lucide-react";
 
@@ -18,6 +19,7 @@ import AudioToggle from "@/components/AudioToggle";
 import { audioSynth } from "@/utils/audioSynth";
 
 export default function Home() {
+  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [scrollProgress, setScrollProgress] = useState(0);
   const lenisRef = useRef<Lenis | null>(null);
@@ -179,7 +181,10 @@ export default function Home() {
         {/* Right CTA */}
         <div>
           <button
-            onClick={() => window.open("https://docs.google.com/forms/", "_blank")}
+            onClick={() => {
+              audioSynth.playFootstep();
+              router.push("/demo");
+            }}
             className="px-4 py-2 border border-slate-800 hover:border-cyan-500 hover:text-cyan-400 text-[10px] tracking-wider uppercase font-ibm-plex transition-all duration-300 cursor-pointer"
             id="request-demo-btn"
           >

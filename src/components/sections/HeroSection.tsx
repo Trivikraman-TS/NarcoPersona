@@ -1,15 +1,19 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { ArrowRight, ShieldCheck, Activity, Users, Layers } from "lucide-react";
+import { audioSynth } from "@/utils/audioSynth";
 
 interface HeroSectionProps {
   onLearnMore: () => void;
 }
 
 export default function HeroSection({ onLearnMore }: HeroSectionProps) {
+  const router = useRouter();
   const handleDemoClick = () => {
-    window.open("https://docs.google.com/forms/", "_blank");
+    audioSynth.playFootstep();
+    router.push("/demo");
   };
 
   return (

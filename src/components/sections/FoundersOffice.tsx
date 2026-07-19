@@ -1,19 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowRight, Mail, Compass, HelpCircle } from "lucide-react";
 import { audioSynth } from "@/utils/audioSynth";
 
 export default function FoundersOffice() {
+  const router = useRouter();
   const [showChooser, setShowChooser] = useState(false);
   const [customEmail, setCustomEmail] = useState("");
   const [selectedSession, setSelectedSession] = useState<number | string>("0");
   
   const handleDemoClick = () => {
     audioSynth.playApprovalBeep();
-    // Redirect to Google Forms placeholder (user will supply final link later)
-    window.open("https://docs.google.com/forms/", "_blank");
+    router.push("/demo");
   };
 
   const handleContactClick = () => {

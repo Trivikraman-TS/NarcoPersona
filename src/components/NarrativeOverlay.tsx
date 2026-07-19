@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowRight, Mail } from "lucide-react";
 import { audioSynth } from "@/utils/audioSynth";
 
@@ -104,6 +105,7 @@ export const SCENES_DATA: SceneData[] = [
 ];
 
 export default function NarrativeOverlay({ currentScene }: NarrativeOverlayProps) {
+  const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Play a soft monitor beep on scene change to draw calm attention
@@ -122,7 +124,7 @@ export default function NarrativeOverlay({ currentScene }: NarrativeOverlayProps
 
   const handleDemoClick = () => {
     audioSynth.playApprovalBeep();
-    alert("Demo request initiated. Our clinical architecture team will contact you.");
+    router.push("/demo");
   };
 
   const handleContactClick = () => {
