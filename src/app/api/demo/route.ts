@@ -36,13 +36,25 @@ export async function POST(request: Request) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ name, phone, email, location, purpose }),
+      redirect: "follow",
     });
 
     if (!response.ok) {
       throw new Error(`Google Apps Script responded with status ${response.status}`);
     }
 
-    const data = await response.json();
+    const textResult = await response.text();
+    let data: any;
+    try {
+      data = JSON.parse(textResult);
+    } catch (e) {
+      data = { status: "success", raw: textResult };
+    }
+
+    if (data && data.status === "error") {
+      throw new Error(data.message || "Google Apps Script returned an error");
+    }
+
     return NextResponse.json(data);
   } catch (error: any) {
     console.error("Error submitting demo request:", error);
